@@ -83,7 +83,7 @@
                 mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
                 mediaRecorder.start(250);
 
-                ws = new WebSocket("ws://localhost:8000/ws/voice");
+                ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/voice');
                 ws.binaryType = "arraybuffer";
 
                 ws.onopen = () => addLog("🔗 Connected to AI server", "system");
